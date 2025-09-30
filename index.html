@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 CineVerse</title>
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Landing / Main Screen -->
+  <div id="mainScreen">
+    <h1 id="mainTitle">🎬 CineVerse</h1>
+    <p id="mainQuote">Movie review platform :)</p>
+    <button id="letsGoBtn">Let's Go</button>
+  </div>
+
+  <!-- Header (hidden initially) -->
+  <header id="header" style="display:none;">
+    <h1>🎬 CineVerse</h1>
+    <div class="controls">
+      <input id="query" type="text" placeholder="Search movies by title..." />
+      <button id="searchBtn">Search</button>
+    </div>
+  </header>
+
+  <!-- Movie Grid / Homepage -->
+  <main id="results"></main>
+
+  <!-- Modal -->
+  <div class="modal-wrap" id="modalWrap" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-left">
+        <div id="modalPoster" class="poster"></div>
+        <div style="margin-top:8px" class="meta" id="modalYear"></div>
+        <div class="meta" id="modalRuntime"></div>
+      </div>
+      <div class="modal-right">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <div class="title" id="modalTitle"></div>
+            <div class="meta" id="modalGenres"></div>
+          </div>
+          <button class="small" id="closeModal">Close</button>
+        </div>
+
+        <p class="meta" id="modalPlot" style="margin-top:10px"></p>
+
+        <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+          <div>
+            <div class="meta">Your rating</div>
+            <div class="rating-stars" id="ratingStars"></div>
+          </div>
+          <div style="flex:1">
+            <div class="meta">Your name</div>
+            <input type="text" id="reviewerName" placeholder="Enter your name..." />
+
+            <div class="meta" style="margin-top:6px;">Add a review</div>
+            <textarea id="reviewText" placeholder="Write a short review..."></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="saveReview" class="small">Save Review</button>
+              <button id="clearReviews" class="small">Clear Reviews</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="meta">Community reviews</div>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Data from OMDb. Reviews & ratings are stored locally in your browser (localStorage).
+  </footer>
+
+  <!-- Link JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
